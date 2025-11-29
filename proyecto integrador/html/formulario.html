@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros</title>
+    <link rel="shortcut icon" href="css/images/logo1.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/stylebm.css">
+
+</head>
+<body>
+    
+    <!--  nav -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="css/images/logo.png" alt="Logo SUPPMARINA">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" >Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="formulario.html" class="active">CRUD</a>
+            <a href="mer.html">Base de Datos</a>
+            <a href="codigo.html">Codigo</a>
+            <a href="integrantes.html">Integrantes</a>
+            <a href="contacto.html">Contactos</a>
+
+        </nav>
+
+
+        <!-- BOTÓN REGISTRO -->
+        <a class="btn-primary" href="#">Registrate</a>
+    </header>
+
+    <!-- Main donde ira la parte principal formulario con CRUD -->
+<main>
+    <div class="formulario">        
+      <!-- Formulario -->
+        <form action="">
+        
+            <br>
+            <h1>Formulario de Ingreso</h1>
+            <br>
+            <div class="text">
+                <p>Llena los siguientes datos para registrar tu información:</p>
+            </div>
+            <br>
+            <label for="lNombre"><p>Ingresa tu nombre completo</p></label>    
+            <input type="text" name="Nombre" id="lNombre" placeholder="Nombre y apellidos" maxlength="50">
+            <br>
+            <!-- Preguntar tipo de documento -->
+           
+            <div class="tipod">
+                 <label for="tipoDoc"><p>Selecciona el tipo de documento</p></label>
+                <select name="documento" id="documento">
+                     <option value="cc">Cédula de ciudadanía</option>
+                     <option value="ce">Cédula de extrangería</option>
+                     <option value="pt">Pasaporte</option>
+                     <option value="pp">Permiso especial</option>
+                     <option value="ti">Tarjeta de identidad</option>
+                     <option value="other">Otro</option>    
+                    </select>
+            </div>
+                    <br>            
+             <!-- Formulario -->
+            <label for="lDocumento"><p>Ingresa tu número de documento</p></label>
+            <input type="number" name="Idoc" id="lDocumento" placeholder="Documento de identidad" maxlength="25">
+            <br>
+
+            <label for="lEdad"><p>Ingresa tu edad</p></label>
+            <input type="number" name="edad" id="lEdad" placeholder="Edad" maxlength="10">
+            <br>
+
+            <label for="lCorreo"><p>Ingresa tu correo electrónico</p></label>
+            <input type="text" name="Correo" id="lCorreo" placeholder="Correo electrónico" maxlength="50">
+            <br>
+
+            <label for="lTel"><p>Ingresa tu teléfono de contacto</p></label>
+            <input type="number" name="Teléfono" id="lTel" placeholder="Número telefónico" maxlength="25">
+            <br> 
+            
+             <label for="lDireccion"><p>Ingresa tu dirección de residencia</p></label>
+            <input type="text" name="dirección" id="lDireccion" placeholder="Dirección con barrio y ciudad" maxlength="25">
+            <br>
+
+            <label for="fecha_registro"><p>Fecha de la visita</p></label>
+            <input type="date" name="fecha de regist" id="fecha_registro"
+            min="2025-11-01" value="2025/12/31">
+            <br>
+            <!-- botones formulario CRUD -->
+            <div class="crud">
+                <button type="create">Crear</button>
+                <button type="submit">Enviar</button>
+                <button type="update">Actualizar</button>
+                <button type="reset">Eliminar</button>
+            </div>
+    <!-- Registro de experiencias -->
+            <div class="Intro">
+                <h2>Registro de Experiencias</h2>
+                <br>
+                <p>Da click en el boton "Enviar" para guardar la información de tu visita.</p>
+                <br>
+            </div>
+                
+        </form>
+    </div> 
+</main>
+
+    <!-- FOOTER : Como no esta enlazado correctamente el boostrap el footer quedó detrás del forms.  -->
+    
+<footer class="footer">
+    <div class="footer-content">
+
+        <img src="css/images/logo.png" alt="Logo" class="footer-logo">
+        
+
+        <p class="footer-text">© 2025 - Todos los derechos reservados</p>
+
+        <!-- LINKS DEL SITIO -->
+        <div class="footer-links">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+
+        <!-- INTEGRANTES -->
+        <div class="footer-team">
+            <h5>Integrantes del proyecto:</h5>
+
+            <ul>
+                <li>
+                    Andres Espinosa
+                    <a href="https://github.com/Lichr22" target="_blank">GitHub</a>
+                </li>
+                <li>
+                    Leanis Lopez
+                    <a href="https://github.com/usuario2" target="_blank">GitHub</a>
+                </li>
+                <li>
+                    Abner Castaño
+                    <a href="https://github.com/usuario3" target="_blank">GitHub</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+    
+</body>
+</html>

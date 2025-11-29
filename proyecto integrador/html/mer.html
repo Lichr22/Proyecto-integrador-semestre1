@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Entidad Relación</title>
+    <link rel="stylesheet" href="css/stylebm.css">
+    <link rel="shortcut icon" href="css/images/logo1.png" type="image/x-icon">
+    
+</head>
+<body>
+  <!-- NAV -->
+     
+    <header class="navbar">
+        <div class="logo">
+            <img src="css/images/logo.png" alt="Logo SUPPMARINA">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" >Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="formulario.html">CRUD</a>
+            <a href="mer.html" class="active">Base de Datos</a>
+            <a href="codigo.html">Codigo</a>
+            <a href="integrantes.html">Integrantes</a>
+            <a href="contacto.html">Contactos</a>
+        </nav>
+
+
+        <!-- BOTÓN REGISTRO -->
+        <a class="btn-primary" href="formulario.html">Registrate</a>
+    </header>
+    <main>
+        <!-- Seccion para insertar la tabla del modelo entidad relación -->
+        <section class="part1">
+            <h1>Modelo Entidad Relación</h1>
+            <br>
+            <p>Modelo Entidad Relación del proyecto SuppMarina para el módulo Gestión de Bases de Datos </p>
+            <br>
+            <img src="css/images/med.jpg" alt="mer">
+        </section>
+
+        <section class="part2">
+            <h1>Scrip Code DataBase</h1>
+            <div class="code">
+                <pre>
+                    <code>
+                        CREATE DATABASE dbFundacionSuppmarina;
+
+            CREATE TABLE tbEspecie (
+                idEspecie INT IDENTITY(1,1) PRIMARY KEY,
+                NombreEspecie VARCHAR(100) NOT NULL,
+                SubEspecie VARCHAR(100) NULL,
+                Descripcion VARCHAR(MAX) NULL,
+                FechaRegistro DATE NOT NULL,
+                ZonaOrigen VARCHAR(150) NULL,
+                PeligroExtincion VARCHAR(50) NULL
+            );
+
+            CREATE TABLE tbAnimales (
+                idAnimal INT IDENTITY(1,1) PRIMARY KEY,
+                NombreAnimal VARCHAR(100) NOT NULL,
+                idEspecie INT NOT NULL,
+                Cantidad INT NOT NULL,
+                FechaIngreso DATE NOT NULL,
+                Estado VARCHAR(100) NOT NULL,
+                FOREIGN KEY (idEspecie) REFERENCES tbEspecie(idEspecie)
+            );
+
+            CREATE TABLE tbAlimentos (
+                idAlimentos INT IDENTITY(1,1) PRIMARY KEY,
+                NombreAlimento VARCHAR(150) NOT NULL,
+                CantidadAlimento INT NOT NULL,
+                CostoAlimento DECIMAL(10,2) NOT NULL,
+                FechaCompra DATE NOT NULL,
+                TipoAlimento VARCHAR(100) NOT NULL,
+                Proveedor VARCHAR(150) NULL
+            );
+
+            CREATE TABLE tbHabitat (
+                idHabitat INT IDENTITY(1,1) PRIMARY KEY,
+                NombreHabitat VARCHAR(150) NOT NULL,
+                Descripcion VARCHAR(MAX) NULL,
+                CostoMantenimiento DECIMAL(10,2) NOT NULL,
+                FechaRegistro DATE NOT NULL,
+                TipoHabitat VARCHAR(100) NOT NULL,
+                TemperaturaPromedio DECIMAL(5,2) NULL
+            );
+
+            CREATE TABLE tbEmpleados (
+                idEmpleado INT IDENTITY(1,1) PRIMARY KEY,
+                NombreEmpleado VARCHAR(150) NOT NULL,
+                TipoDocumento VARCHAR(50) NOT NULL,
+                NumeroDocumento VARCHAR(50) NOT NULL,
+                Formacion VARCHAR(100) NULL,
+                Experiencia VARCHAR(MAX) NULL,
+                FechaContratacion DATE NOT NULL,
+                Salario DECIMAL(10,2) NOT NULL,
+                Cargo VARCHAR(100) NOT NULL,
+                Estado VARCHAR(50) NOT NULL
+            );
+
+            CREATE TABLE tbClientes (
+                idClientes INT IDENTITY(1,1) PRIMARY KEY,
+                NombreCliente VARCHAR(150) NOT NULL,
+                Edad INT NOT NULL,
+                Correo VARCHAR(150) NULL,
+                Telefono VARCHAR(50) NULL,
+                Direccion VARCHAR(200) NULL,
+                FechaRegistro DATE NOT NULL
+            );
+
+            CREATE TABLE tbVentas (
+                idVentas INT IDENTITY(1,1) PRIMARY KEY,
+                idCliente INT NOT NULL,
+                CantidadEntradas INT NOT NULL,
+                TipoEntradas VARCHAR(100) NOT NULL,
+                ValorEntradas DECIMAL(10,2) NOT NULL,
+                TotalVentas DECIMAL(10,2) NOT NULL,
+                Fecha DATE NOT NULL,
+                FOREIGN KEY (idCliente) REFERENCES tbClientes(idClientes)
+            );
+
+            CREATE TABLE tbAnimalAlimentos (
+                idAnimal INT NOT NULL,
+                idAlimento INT NOT NULL,
+                CantidadDiaria DECIMAL(10,2) NOT NULL,
+                Frecuencia VARCHAR(100) NOT NULL,
+                FechaAsignacion DATE NOT NULL,
+                PRIMARY KEY (idAnimal, idAlimento),
+                FOREIGN KEY (idAnimal) REFERENCES tbAnimales(idAnimal),
+                FOREIGN KEY (idAlimento) REFERENCES tbAlimentos(idAlimentos)
+            );
+
+            CREATE TABLE tbEmpleadoHabitat (
+                idEmpleado INT NOT NULL,
+                idHabitat INT NOT NULL,
+                Rol VARCHAR(100) NOT NULL,
+                FechaAsignacion DATE NOT NULL,
+                PRIMARY KEY (idEmpleado, idHabitat),
+                FOREIGN KEY (idEmpleado) REFERENCES tbEmpleados(idEmpleado),
+                FOREIGN KEY (idHabitat) REFERENCES tbHabitat(idHabitat)
+            );
+
+            CREATE TABLE tbEmpleadoEspecie (
+                idEmpleado INT NOT NULL,
+                idEspecie INT NOT NULL,
+                Rol VARCHAR(100) NOT NULL,
+                FechaAsignacion DATE NOT NULL,
+                PRIMARY KEY (idEmpleado, idEspecie),
+                FOREIGN KEY (idEmpleado) REFERENCES tbEmpleados(idEmpleado),
+                FOREIGN KEY (idEspecie) REFERENCES tbEspecie(idEspecie)
+            );
+
+            CREATE TABLE tbAnimalHabitat (
+                idAnimal INT NOT NULL,
+                idHabitat INT NOT NULL,
+                FechaInicio DATE NOT NULL,
+                FechaFin DATE NULL,
+                Motivo VARCHAR(MAX) NULL,
+                PRIMARY KEY (idAnimal, idHabitat, FechaInicio),
+                FOREIGN KEY (idAnimal) REFERENCES tbAnimales(idAnimal),
+                FOREIGN KEY (idHabitat) REFERENCES tbHabitat(idHabitat)
+            );
+
+            CREATE TABLE tbIngresosCostos (
+                idIngresosCostos INT IDENTITY(1,1) PRIMARY KEY,
+                IdEmpleados INT NULL,
+                TotalIngresos DECIMAL(10,2) NOT NULL,
+                Fecha DATE NOT NULL,
+                idAlimento INT NULL,
+                idHabitat INT NULL,
+                idVentas INT NULL,
+                TipoMovimiento VARCHAR(100) NOT NULL,
+                Descripcion VARCHAR(MAX) NULL,
+                FOREIGN KEY (IdEmpleados) REFERENCES tbEmpleados(idEmpleado),
+                FOREIGN KEY (idAlimento) REFERENCES tbAlimentos(idAlimentos),
+                FOREIGN KEY (idHabitat) REFERENCES tbHabitat(idHabitat),
+                FOREIGN KEY (idVentas) REFERENCES tbVentas(idVentas)
+            );
+
+
+            INSERT INTO tbEspecie (NombreEspecie, SubEspecie, Descripcion, FechaRegistro, ZonaOrigen, PeligroExtincion)
+VALUES
+('Tortuga Marina', 'Caretta caretta', 'Especie rescatada tras varamientos.', '2024-01-10', 'Caribe Colombiano', 'Vulnerable'),
+('Delfín', 'Delphinus delphis', 'Delfines juveniles en proceso de rehabilitación.', '2024-02-05', 'Océano Pacífico', 'Preocupación menor'),
+('Tiburón Martillo', 'Sphyrna mokarran', 'Ejemplares heridos por redes ilegales.', '2024-03-12', 'Atlántico', 'En peligro'),
+('Manatí', 'Trichechus manatus', 'Rescates por colisiones con embarcaciones.', '2024-01-20', 'Mar Caribe', 'Vulnerable'),
+('Pingüino', 'Spheniscus humboldti', 'Desorientados por cambios de temperatura.', '2024-04-15', 'Corriente de Humboldt', 'Vulnerable'),
+('Nutria Marina', 'Lontra felina', 'Rescatadas por contaminación.', '2024-03-25', 'Costas del Pacífico', 'En peligro'),
+('Pez León', 'Pterois volitans', 'Especie invasora monitoreada.', '2024-02-15', 'Caribe Occidental', 'Ninguno'),
+('Rana Arlequín', 'Atelopus varius', 'Rescate de anfibios afectados por hongos.', '2024-03-20', 'Selvas Húmedas', 'En peligro crítico'),
+('Caimán Aguja', 'Crocodylus acutus', 'Rescate de crías huérfanas.', '2024-01-28', 'Manglares del Caribe', 'Vulnerable'),
+('Tortuga de Agua Dulce', 'Podocnemis unifilis', 'Confiscadas por tráfico ilegal.', '2024-02-12', 'Ríos Amazónicos', 'Vulnerable');
+
+
+INSERT INTO tbHabitat (NombreHabitat, Descripcion, CostoMantenimiento, FechaRegistro, TipoHabitat, TemperaturaPromedio)
+VALUES
+('Tanque Oceánico', 'Estructura grande para especies marinas profundas.', 2500000, '2024-01-15', 'Marino', 20.5),
+('Laguna Costera', 'Espacio para manatíes y nutrias.', 1800000, '2024-02-01', 'Costero', 24.0),
+('Piscina de Rehabilitación', 'Área para delfines en tratamiento.', 3200000, '2024-01-25', 'Marino', 22.0),
+('Acuaterrario Tropical', 'Zona controlada para anfibios tropicales.', 950000, '2024-03-05', 'Acuático/Terrestre', 26.5),
+('Manglar Artificial', 'Habitat para caimanes y tortugas.', 1700000, '2024-02-14', 'Costero', 28.0),
+('Tanque de Aguas Frías', 'Zona especial para pingüinos rescatados.', 2100000, '2024-03-12', 'Frío', 10.0),
+('Río Artificial', 'Flujo controlado para tortugas de agua dulce.', 1250000, '2024-02-28', 'Dulce', 23.0),
+('Tanque de Cuarentena', 'Zona para animales recién rescatados.', 900000, '2024-01-30', 'Marino', 21.0),
+('Estanque Rocoso', 'Especies costeras pequeñas.', 1100000, '2024-02-20', 'Costero', 24.5),
+('Acuario Educativo', 'Exhibición para visitantes.', 2000000, '2024-03-15', 'Mixto', 22.5);
+
+INSERT INTO tbEmpleados (NombreEmpleado, TipoDocumento, NumeroDocumento, Formacion, Experiencia, FechaContratacion, Salario, Cargo, Estado)
+VALUES
+('Laura Restrepo', 'CC', '1032456789', 'Bióloga Marina', '5 años en rescate de tortugas.', '2023-01-10', 3500000, 'Coordinadora de Rescate', 'Activo'),
+('Carlos Jiménez', 'CC', '1012345678', 'Veterinario', 'Especialista en fauna marina.', '2023-02-05', 4200000, 'Veterinario Jefe', 'Activo'),
+('Ana Torres', 'CC', '1098765432', 'Zootecnista', 'Manejo de fauna acuática.', '2024-01-15', 3000000, 'Encargada de Hábitats', 'Activo'),
+('Miguel Romero', 'TI', '1122334455', 'Auxiliar', 'Rescate y primeros auxilios.', '2024-02-01', 1800000, 'Auxiliar de Rescate', 'Activo'),
+('Valentina Rojas', 'CC', '1029384756', 'Bióloga', 'Monitoreo y conservación.', '2023-12-20', 3200000, 'Investigadora', 'Activo'),
+('Pedro Salazar', 'CC', '1002003004', 'Administrador', 'Control de inventarios.', '2024-01-25', 2500000, 'Logística', 'Activo'),
+('María Castaño', 'CC', '1123581321', 'Veterinaria', 'Tratamiento de reptiles.', '2023-11-30', 3800000, 'Veterinaria', 'Activo'),
+('Julian Martínez', 'CC', '1234509876', 'Auxiliar', 'Manejo de acuarios.', '2024-03-01', 1600000, 'Cuidador', 'Activo'),
+('Sofía Hernández', 'CE', '980012345', 'Bióloga', 'Investigación de anfibios.', '2024-02-20', 3000000, 'Investigadora', 'Activo'),
+('Daniel Gómez', 'CC', '1020102030', 'Técnico Ambiental', 'Control de aguas.', '2023-12-15', 2600000, 'Técnico', 'Activo');
+
+
+INSERT INTO tbClientes (NombreCliente, Edad, Correo, Telefono, Direccion, FechaRegistro)
+VALUES
+('Juan Pérez', 34, 'juanp@gmail.com', '3105551234', 'Barranquilla', '2024-01-10'),
+('María López', 29, 'marial@gmail.com', '3154442233', 'Cartagena', '2024-02-15'),
+('Carlos Ruiz', 41, 'carlitosr@outlook.com', '3007779922', 'Santa Marta', '2024-03-01'),
+('Sandra Arango', 25, 'sandraa@gmail.com', '3115558899', 'Bogotá', '2024-01-25'),
+('Fernando Torres', 50, 'f.torres@yahoo.com', '3144445566', 'Medellín', '2024-03-05'),
+('Julián Díaz', 19, 'julian.dz@gmail.com', '3102223344', 'Cali', '2024-02-10'),
+('Tatiana Ríos', 33, 'tati.rios@hotmail.com', '3019988776', 'Manizales', '2024-02-28'),
+('Diego Navarro', 28, 'dnav@gmail.com', '3126677889', 'Montería', '2024-02-22'),
+('Catalina Mora', 30, 'catamo@gmail.com', '3106665554', 'Pereira', '2024-03-08'),
+('Andrea Flórez', 22, 'andreafz@gmail.com', '3005553331', 'Bucaramanga', '2024-03-03');
+
+
+INSERT INTO tbVentas (idCliente, CantidadEntradas, TipoEntradas, ValorEntradas, TotalVentas, Fecha)
+VALUES
+(1, 2, 'General', 25000, 50000, '2024-03-10'),
+(2, 3, 'Niños', 15000, 45000, '2024-03-12'),
+(3, 1, 'General', 25000, 25000, '2024-03-15'),
+(4, 4, 'General', 25000, 100000, '2024-03-16'),
+(5, 2, 'VIP', 40000, 80000, '2024-03-18'),
+(6, 1, 'General', 25000, 25000, '2024-03-20'),
+(7, 3, 'Niños', 15000, 45000, '2024-03-21'),
+(8, 2, 'General', 25000, 50000, '2024-03-22'),
+(9, 1, 'VIP', 40000, 40000, '2024-03-23'),
+(10, 4, 'General', 25000, 100000, '2024-03-24');
+
+
+INSERT INTO tbAlimentos (NombreAlimento, CantidadAlimento, CostoAlimento, FechaCompra, TipoAlimento, Proveedor)
+VALUES
+('Pescado Azul', 50, 300000, '2024-03-01', 'Animal', 'Mariscos del Norte'),
+('Calamares', 30, 180000, '2024-03-02', 'Animal', 'Océano Fresh'),
+('Lechuga Marina', 20, 90000, '2024-03-05', 'Vegetal', 'Acuagreen'),
+('Camarones', 40, 250000, '2024-03-03', 'Animal', 'Mar Azul'),
+('Plankton Seco', 15, 60000, '2024-02-28', 'Suplemento', 'BioSea'),
+('Peces Pequeños', 25, 150000, '2024-03-04', 'Animal', 'AcuarioFish'),
+('Alimento Pelletizado', 60, 200000, '2024-03-06', 'Suplemento', 'NutriMarine'),
+('Insectos Deshidratados', 10, 80000, '2024-03-07', 'Animal', 'EcoInsect'),
+('Frutas Suaves', 20, 50000, '2024-03-08', 'Vegetal', 'Campomar'),
+('Hierbas Acuáticas', 18, 70000, '2024-03-09', 'Vegetal', 'AquaPlants');
+
+
+INSERT INTO tbAnimales (NombreAnimal, idEspecie, Cantidad, FechaIngreso, Estado)
+VALUES
+('Tortuga Larga', 1, 1, '2024-01-15', 'Rehabilitación'),
+('Delfín Juvenil', 2, 1, '2024-02-10', 'Tratamiento'),
+('Tiburón Martillo H1', 3, 1, '2024-03-01', 'Estable'),
+('Manatí Costa', 4, 1, '2024-01-25', 'Crítico'),
+('Pingüino Chico', 5, 1, '2024-03-10', 'Rehabilitación'),
+('Nutria Marina Alfa', 6, 2, '2024-02-20', 'Estable'),
+('Pez León Beta', 7, 5, '2024-03-05', 'Control'),
+('Rana Arlequín Roja', 8, 3, '2024-02-18', 'Tratamiento'),
+('Caimán Aguja Mini', 9, 1, '2024-01-30', 'Estable'),
+('Tortuga Amazónica', 10, 2, '2024-02-12', 'Rehabilitación');
+
+INSERT INTO tbAnimalAlimentos (idAnimal, idAlimento, CantidadDiaria, Frecuencia, FechaAsignacion)
+VALUES
+(1, 1, 0.5, 'Diaria', '2024-03-10'),
+(1, 3, 0.2, 'Diaria', '2024-03-10'),
+(2, 1, 1.0, 'Diaria', '2024-03-12'),
+(2, 4, 0.7, 'Diaria', '2024-03-12'),
+(3, 1, 2.5, 'Cada 2 días', '2024-03-15'),
+(4, 3, 1.2, 'Diaria', '2024-03-16'),
+(5, 6, 0.8, 'Diaria', '2024-03-18'),
+(6, 1, 0.6, 'Diaria', '2024-03-19'),
+(7, 5, 0.1, 'Cada 3 días', '2024-03-20'),
+(8, 8, 0.3, 'Diaria', '2024-03-21'),
+(9, 7, 1.0, 'Diaria', '2024-03-22'),
+(10, 3, 0.5, 'Diaria', '2024-03-23'),
+(10, 9, 0.4, 'Diaria', '2024-03-23'),
+(5, 10, 0.2, 'Cada 2 días', '2024-03-24'),
+(6, 4, 0.4, 'Diaria', '2024-03-25');
+
+
+INSERT INTO tbEmpleadoHabitat (idEmpleado, idHabitat, Rol, FechaAsignacion)
+VALUES
+(1, 1, 'Supervisión', '2024-02-01'),
+(1, 3, 'Supervisión', '2024-02-01'),
+(2, 3, 'Veterinario', '2024-02-10'),
+(2, 6, 'Veterinario', '2024-02-15'),
+(3, 2, 'Encargada', '2024-02-20'),
+(3, 5, 'Encargada', '2024-02-20'),
+(4, 8, 'Auxiliar', '2024-02-25'),
+(4, 1, 'Auxiliar', '2024-02-25'),
+(5, 4, 'Investigadora', '2024-03-01'),
+(5, 7, 'Investigadora', '2024-03-01'),
+(6, 9, 'Logística', '2024-03-02'),
+(7, 5, 'Veterinaria', '2024-03-03'),
+(8, 1, 'Cuidador', '2024-03-05'),
+(9, 4, 'Investigadora', '2024-03-06'),
+(10, 2, 'Técnico', '2024-03-07');
+
+
+INSERT INTO tbEmpleadoEspecie (idEmpleado, idEspecie, Rol, FechaAsignacion)
+VALUES
+(1, 1, 'Supervisión', '2024-03-01'),
+(1, 3, 'Supervisión', '2024-03-02'),
+(2, 2, 'Veterinario', '2024-03-03'),
+(2, 3, 'Veterinario', '2024-03-03'),
+(3, 6, 'Encargada', '2024-03-04'),
+(3, 4, 'Encargada', '2024-03-04'),
+(4, 1, 'Auxiliar', '2024-03-05'),
+(4, 10, 'Auxiliar', '2024-03-05'),
+(5, 8, 'Investigadora', '2024-03-06'),
+(5, 9, 'Investigadora', '2024-03-06'),
+(6, 7, 'Logística', '2024-03-07'),
+(7, 9, 'Veterinaria', '2024-03-08'),
+(8, 5, 'Cuidador', '2024-03-09'),
+(9, 8, 'Investigadora', '2024-03-10'),
+(10, 4, 'Técnico', '2024-03-11');
+
+
+INSERT INTO tbAnimalHabitat (idAnimal, idHabitat, FechaInicio, FechaFin, Motivo)
+VALUES
+(1, 7, '2024-01-15', NULL, 'Rehabilitación'),
+(2, 3, '2024-02-10', NULL, 'Tratamiento'),
+(3, 1, '2024-03-01', NULL, 'Evaluación'),
+(4, 2, '2024-01-25', NULL, 'Recuperación'),
+(5, 6, '2024-03-10', NULL, 'Rehabilitación'),
+(6, 2, '2024-02-20', NULL, 'Estable'),
+(7, 9, '2024-03-05', NULL, 'Control de especie'),
+(8, 4, '2024-02-18', NULL, 'Tratamiento'),
+(9, 5, '2024-01-30', NULL, 'Juvenil rescatado'),
+(10, 7, '2024-02-12', NULL, 'Rehabilitación'),
+(1, 8, '2024-01-20', '2024-01-25', 'Cuarentena'),
+(3, 8, '2024-02-28', '2024-03-01', 'Cuarentena inicial'),
+(6, 1, '2024-02-10', '2024-02-20', 'Cambio temporal'),
+(9, 3, '2024-01-28', '2024-01-30', 'Evaluación médica'),
+(8, 7, '2024-02-10', '2024-02-18', 'Cambio de ambiente');
+
+
+INSERT INTO tbIngresosCostos (IdEmpleados, TotalIngresos, Fecha, idAlimento, idHabitat, idVentas, TipoMovimiento, Descripcion)
+VALUES
+(1, 500000, '2024-03-10', NULL, 1, NULL, 'Ingreso', 'Donación'),
+(2, -300000, '2024-03-11', 1, NULL, NULL, 'Costo', 'Compra de alimentos'),
+(3, -1500000, '2024-03-12', NULL, 2, NULL, 'Costo', 'Mantenimiento de hábitat'),
+(4, 100000, '2024-03-12', NULL, NULL, 1, 'Ingreso', 'Venta de entradas'),
+(6, -200000, '2024-03-13', 3, NULL, NULL, 'Costo', 'Compra de vegetales'),
+(1, -800000, '2024-03-14', NULL, 3, NULL, 'Costo', 'Reparación de tanque'),
+(7, 150000, '2024-03-14', NULL, NULL, 2, 'Ingreso', 'Venta entradas'),
+(5, 400000, '2024-03-15', NULL, NULL, 3, 'Ingreso', 'Venta entradas'),
+(8, -120000, '2024-03-15', 4, NULL, NULL, 'Costo', 'Compra camarones'),
+(2, -180000, '2024-03-16', 5, NULL, NULL, 'Costo', 'Compra suplemento'),
+(9, 250000, '2024-03-17', NULL, NULL, 4, 'Ingreso', 'Venta entradas'),
+(10, -900000, '2024-03-18', NULL, 5, NULL, 'Costo', 'Mantenimiento manglar'),
+(3, 300000, '2024-03-19', NULL, NULL, 5, 'Ingreso', 'Venta VIP'),
+(4, -60000, '2024-03-19', 9, NULL, NULL, 'Costo', 'Frutas para animales'),
+(1, 500000, '2024-03-20', NULL, NULL, 6, 'Ingreso', 'Entradas');
+
+
+--Cantidad de animales--
+SELECT COUNT(*) AS TotalAnimales
+FROM tbAnimales;
+
+--Promedio salario de los empleados--
+SELECT AVG(Salario) AS PromedioSalarios
+FROM tbEmpleados;
+
+--Promedio de costo por tipo de alimento--
+SELECT TipoAlimento, AVG(CostoAlimento) AS PromedioCosto
+FROM tbAlimentos
+GROUP BY TipoAlimento;
+
+--Cantidad de animales por especie--
+SELECT E.NombreEspecie,
+       COUNT(A.idAnimal) AS TotalAnimales
+FROM tbAnimales A
+INNER JOIN tbEspecie E ON A.idEspecie = E.idEspecie
+GROUP BY E.NombreEspecie;
+
+--Empleados asignados al habitat--
+SELECT H.NombreHabitat,
+       COUNT(EH.idEmpleado) AS EmpleadosAsignados
+FROM tbEmpleadoHabitat EH
+INNER JOIN tbHabitat H ON EH.idHabitat = H.idHabitat
+GROUP BY H.NombreHabitat;
+
+--Costo promedio de mantenimiento por tipo de hábitat--
+SELECT TipoHabitat,
+       AVG(CostoMantenimiento) AS PromedioMantenimiento
+FROM tbHabitat
+GROUP BY TipoHabitat;
+
+--Cantidad de ventas por fecha--
+SELECT Fecha,
+       SUM(TotalVentas) AS VentasDelDia
+FROM tbVentas
+GROUP BY Fecha;
+                      
+                        
+                    </code>
+                </pre>
+            </div>
+            <!-- seccion para pegar el scrip del codigo de BDD -->
+        </section>  
+        
+    </main>
+    <!-- FOOTER  -->
+    
+    <footer class="footer">
+        <div class="footer-content">
+
+            <img src="css/images/logo.png" alt="Logo" class="footer-logo">
+            
+
+            <p class="footer-text">© 2025 - Todos los derechos reservados</p>
+
+            <!-- LINKS DEL SITIO -->
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>                
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+
+            <!-- INTEGRANTES -->
+            <div class="footer-team">
+                <h5>Integrantes del proyecto:</h5>
+
+                <ul>
+                    <li>
+                        Andres Espinosa
+                        <a href="https://github.com/Lichr22" target="_blank">GitHub</a>
+                    </li>
+                    <li>
+                        Leanis Lopez
+                        <a href="https://github.com/usuario2" target="_blank">GitHub</a>
+                    </li>
+                    <li>
+                        Abner Castaño
+                        <a href="https://github.com/usuario3" target="_blank">GitHub</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+    
+</body>
+</html>

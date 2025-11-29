@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto – Fundación Suppmarina</title>
+
+    <!-- Tipografía las saque de google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/css.css">
+</head>
+
+<body>
+
+    <!-- barra de navegacion -->
+    <header class="navbar">
+    <div class="logo">
+        <img src="css/images/logo.png" alt="Logo SUPPMARINA">
+    </div>
+
+    <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="#">CRUD</a>
+        <a href="#">Base de Datos</a>
+        <a href="codigo.html">Codigo</a>
+        <a href="integrantes.html">Integrantes</a>
+        <a href="contacto.html" class="active">Contactos</a>
+
+    </nav>
+
+
+    <!-- BOTÓN REGISTRO -->
+    <a class="btn-primary" href="#">Registrate</a>
+  </header>
+
+    <!-- HERO del contacto recuerden que el HERO es la información directa -->
+    <section class="hero-contact">
+        <div class="hero-content">
+            <h1>Contáctanos</h1>
+            <p>Si deseas más información sobre rescates, voluntariado, programas educativos o cómo apoyar, estamos aquí para ayudarte.</p>
+        </div>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section class="contact-section">
+
+        <div class="contact-info">
+            <h2>Información de contacto</h2>
+            <p>📌 Dirección: Centro de Conservación Suppmarina </p>
+            <p>📞 Teléfono: +57 300 000 0000</p>
+            <p>📧 Email: correocontacto@fundacionsuppmarina.org</p>
+            <p>🕒 Horario: Lunes a Domingo – 8:00 AM a 5:00 PM</p>
+        </div>
+
+        <div class="contact-form">
+            <h2>Envíanos un mensaje</h2>
+
+            <form action="#" method="POST">
+                <label for="name">Nombre completo</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Asunto</label>
+                <input type="text" id="subject" name="subject">
+
+                <label for="message">Mensaje</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit" class="btn-primary">Enviar mensaje</button>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- aqui colocan el mapa mapa sea en img o colocan el linkeado con google maps para la redireccion -->
+    <section class="map-section">
+        <h2>Nuestra ubicación</h2>
+        <img src="" alt="Mapa de ubicación">
+    </section>
+
+    <!-- footer -->
+    <footer class="footer">
+    <div class="footer-content">
+
+        <img src="css/images/logo.png" alt="Logo" class="footer-logo">
+        
+
+        <p class="footer-text">© 2025 - Todos los derechos reservados</p>
+
+        <!-- LINKS DEL SITIO -->
+        <div class="footer-links">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+
+        <!-- INTEGRANTES -->
+        <div class="footer-team">
+            <h5>Integrantes del proyecto:</h5>
+
+            <ul>
+                <li>
+                    Andres Espinosa
+                    <a href="https://github.com/Lichr22" target="_blank">GitHub</a>
+                </li>
+                <li>
+                    Leanis Lopez
+                    <a href="https://github.com/usuario2" target="_blank">GitHub</a>
+                </li>
+                <li>
+                    Abner Castaño
+                    <a href="https://github.com/usuario3" target="_blank">GitHub</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

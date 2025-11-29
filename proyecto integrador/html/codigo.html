@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codigo</title>    
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+    <!-- CODIGO -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <!-- CSS PERSONAL -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- NAV -->
+    <header class="navbar">
+    <div class="logo">
+        <img src="css/images/logo.png" alt="Logo SUPPMARINA">
+    </div>
+
+    <nav class="menu">
+        <a href="index.html" >Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="formulario.html">CRUD</a>
+        <a href="mer.html">Base de Datos</a>
+        <a href="codigo.html" class="active">Codigo</a>
+        <a href="integrantes.html">Integrantes</a>
+        <a href="contacto.html">Contactos</a>
+
+    </nav>
+
+
+    <!-- BOTÓN REGISTRO -->
+    <a class="btn-primary" href="formulario.html">Registrate</a>
+  </header>
+    </nav>
+
+    <main>
+
+        <pre><code class="language-java">
+            package org.example;
+
+import java.util.Scanner;
+
+public class ProyectoIntegrador {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        //Variables
+        int opcion;
+        int opcionAdminClientes;
+        int opcionCliente;
+        int operacionAdmin;
+        String credencialAdmin = "admin";
+        String contrasenaAdmin = "1234admin";
+        String loginAdmin;
+        String contraAdmin;
+
+        // ===========================
+        // CLIENTES (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idClientes = new int[5];
+        String[] nombresClientes = new String[5];
+        int[] edadClientes = new int[5];
+        String[] correoClientes = new String[5];
+        String[] telefonoClientes = new String[5];
+        String[] ciudadClientes = new String[5];
+        String[] fechaRegistroClientes = new String[5];
+        String[] usuariosClientes = new String[5];
+        String[] contrasenasClientes = new String[5];
+        int contadorClientes = 2;
+
+        // registros iniciales clientes
+        idClientes[0] = 1;
+        nombresClientes[0] = "Carlos Gomez";
+        edadClientes[0] = 34;
+        correoClientes[0] = "carlos@mail.com";
+        telefonoClientes[0] = "3001111111";
+        ciudadClientes[0] = "Bogotá";
+        fechaRegistroClientes[0] = "12/10/2024";
+        usuariosClientes[0] = "carlos123";
+        contrasenasClientes[0] = "pass1";
+
+        idClientes[1] = 2;
+        nombresClientes[1] = "Ana Torres";
+        edadClientes[1] = 28;
+        correoClientes[1] = "ana@mail.com";
+        telefonoClientes[1] = "3012222222";
+        ciudadClientes[1] = "Medellín";
+        fechaRegistroClientes[1] = "03/11/2024";
+        usuariosClientes[1] = "ana2024";
+        contrasenasClientes[1] = "pass2";
+
+        // ===========================
+        // EMPLEADOS (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idEmpleados = new int[5];
+        String[] nombresEmpleados = new String[5];
+        String[] tipoDocumentoEmpleados = new String[5];
+        String[] numeroDocumentoEmpleados = new String[5];
+        String[] formacionEmpleados = new String[5];
+        int contadorEmpleados = 2;
+
+        idEmpleados[0] = 100;
+        nombresEmpleados[0] = "Luis Herrera";
+        tipoDocumentoEmpleados[0] = "CC";
+        numeroDocumentoEmpleados[0] = "1234567890";
+        formacionEmpleados[0] = "Biólogo Marino";
+
+        idEmpleados[1] = 101;
+        nombresEmpleados[1] = "María Pérez";
+        tipoDocumentoEmpleados[1] = "CC";
+        numeroDocumentoEmpleados[1] = "9876543210";
+        formacionEmpleados[1] = "Veterinaria Acuática";
+
+        // ===========================
+        // ANIMALES (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idAnimales = new int[5];
+        String[] nombreAnimal = new String[5];
+        int[] cantidadAnimales = new int[5];
+        String[] fechaIngresoAnimales = new String[5];
+        String[] estadoAnimales = new String[5];
+        int contadorAnimales = 2;
+
+        idAnimales[0] = 1;
+        nombreAnimal[0] = "Delfín";
+        cantidadAnimales[0] = 2;
+        fechaIngresoAnimales[0] = "10/01/2024";
+        estadoAnimales[0] = "Estable";
+
+        idAnimales[1] = 2;
+        nombreAnimal[1] = "Tortuga Marina";
+        cantidadAnimales[1] = 4;
+        fechaIngresoAnimales[1] = "22/02/2024";
+        estadoAnimales[1] = "Recuperación";
+
+        // ===========================
+        // ALIMENTOS (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idAlimentos = new int[5];
+        String[] nombreAlimentos = new String[5];
+        int[] cantidadAlimentos = new int[5];
+        double[] costoAlimentos = new double[5];
+        int contadorAlimentos = 2;
+
+        idAlimentos[0] = 301;
+        nombreAlimentos[0] = "Pescado Fresco";
+        cantidadAlimentos[0] = 50;
+        costoAlimentos[0] = 20000;
+
+        idAlimentos[1] = 302;
+        nombreAlimentos[1] = "Algas Marinas";
+        cantidadAlimentos[1] = 30;
+        costoAlimentos[1] = 15000;
+
+        // ===========================
+        // HABITATS (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idHabitats = new int[5];
+        String[] nombresHabitats = new String[5];
+        double[] costoMantenimientoHabitat = new double[5];
+        String[] fechaRegistroHabitat = new String[5];
+        int contadorHabitats = 2;
+
+        idHabitats[0] = 401;
+        nombresHabitats[0] = "Tanque Oceánico";
+        costoMantenimientoHabitat[0] = 500000.0;
+        fechaRegistroHabitat[0] = "15/01/2024";
+
+        idHabitats[1] = 402;
+        nombresHabitats[1] = "Piscina Tropical";
+        costoMantenimientoHabitat[1] = 350000.0;
+        fechaRegistroHabitat[1] = "18/02/2024";
+
+        // ===========================
+        // VENTAS (tamaño 5, 2 registros iniciales)
+        // ===========================
+        int[] idVentas = new int[5];
+        int[] idClienteVentas = new int[5];
+        int[] cantidadEntradasVentas = new int[5];
+        String[] tipoEntradasVentas = new String[5];
+        double[] valorEntradasVentas = new double[5];
+        int contadorVentas = 2;
+
+        idVentas[0] = 501;
+        idClienteVentas[0] = 1;
+        cantidadEntradasVentas[0] = 2;
+        tipoEntradasVentas[0] = "General";
+        valorEntradasVentas[0] = 60000;
+
+        idVentas[1] = 502;
+        idClienteVentas[1] = 2;
+        cantidadEntradasVentas[1] = 4;
+        tipoEntradasVentas[1] = "VIP";
+        valorEntradasVentas[1] = 200000;
+
+        String[] tiposEntrada = {"General", "VIP", "Platino"};
+        double[] preciosEntrada = {60000, 120000, 200000};
+
+        // ----------------------------------------------------------------
+        //                         MENÚ GENERAL
+        // ----------------------------------------------------------------
+        System.out.println("BIENVENIDO A SUPPMARINA \n¿cómo deseas acceder? \n1.Admin \n2.Cliente");
+        opcion = sc.nextInt();
+
+        switch (opcion) {
+
+            //
+            //       OPCIÓN ADMIN
+            //
+            case 1 -> {
+                System.out.println("Bienvenido, ingresa los datos de usuario del Administrador");
+                System.out.print("Nombre de usuario: ");
+                loginAdmin = sc.next();
+                System.out.print("Ingrese la contraseña: ");
+                contraAdmin = sc.next();
+
+                if (loginAdmin.equals(credencialAdmin) && contraAdmin.equals(contrasenaAdmin)) {
+
+                    do {
+                        System.out.println("""
+                                Bienvenido Administrador
+                                ¿Qué operación desea realizar?
+                                1. CRUD Clientes
+                                2. CRUD Empleados
+                                3. CRUD Animales
+                                4. CRUD Alimentos
+                                5. CRUD Hábitats
+                                6. CRUD Ventas
+                                7. Atrás
+                                """);
+
+                        operacionAdmin = sc.nextInt();
+
+                        switch (operacionAdmin) {
+
+                            //
+                            //        CRUD CLIENTES
+                            //
+                            case 1 -> {
+                                do {
+                                    System.out.println("""
+                                            Bienvenido al manejo de Clientes
+                                            ¿Qué deseas hacer?
+                                            1. Crear Cliente
+                                            2. Ver Clientes
+                                            3. Actualizar Cliente
+                                            4. Eliminar Cliente
+                                            5. Atrás
+                                            """);
+                                    opcionAdminClientes = sc.nextInt();
+
+                                    switch (opcionAdminClientes) {
+
+                                        // CREAR CLIENTE
+                                        case 1 -> {
+                                            if (contadorClientes < idClientes.length) {
+                                                System.out.println("Creación de Cliente:");
+
+                                                System.out.print("Id del Cliente: ");
+                                                idClientes[contadorClientes] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Nombre: ");
+                                                nombresClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Edad: ");
+                                                edadClientes[contadorClientes] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Correo: ");
+                                                correoClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Teléfono: ");
+                                                telefonoClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Ciudad: ");
+                                                ciudadClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Fecha registro (DD/MM/AAAA): ");
+                                                fechaRegistroClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Usuario: ");
+                                                usuariosClientes[contadorClientes] = sc.nextLine();
+
+                                                System.out.print("Contraseña: ");
+                                                contrasenasClientes[contadorClientes] = sc.nextLine();
+
+                                                contadorClientes++;
+                                                System.out.println("Cliente registrado correctamente.\n");
+
+                                            } else {
+                                                System.out.println("No hay más espacio para clientes.");
+                                            }
+                                        }
+
+                                        // VER CLIENTES
+                                        case 2 -> {
+                                            if (contadorClientes == 0) {
+                                                System.out.println("No hay clientes registrados.");
+                                            } else {
+                                                System.out.println("Listado de Clientes:");
+                                                for (int i = 0; i < contadorClientes; i++) {
+                                                    System.out.println("ID: " + idClientes[i]
+                                                            + " | Nombre: " + nombresClientes[i]
+                                                            + " | Usuario: " + usuariosClientes[i]);
+                                                }
+                                            }
+                                        }
+
+                                        // ACTUALIZAR CLIENTE
+                                        case 3 -> {
+                                            System.out.println("Ingrese ID del cliente a actualizar:");
+                                            int idBuscar = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+
+                                            for (int i = 0; i < contadorClientes; i++) {
+                                                if (idClientes[i] == idBuscar) {
+                                                    System.out.print("Nuevo nombre: ");
+                                                    nombresClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva edad: ");
+                                                    edadClientes[i] = sc.nextInt();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nuevo correo: ");
+                                                    correoClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo teléfono: ");
+                                                    telefonoClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva ciudad: ");
+                                                    ciudadClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva fecha registro (DD/MM/AAAA): ");
+                                                    fechaRegistroClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo usuario: ");
+                                                    usuariosClientes[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva contraseña: ");
+                                                    contrasenasClientes[i] = sc.nextLine();
+
+                                                    System.out.println("Cliente actualizado.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+
+                                            if (!encontrado) System.out.println("Cliente no encontrado.");
+                                        }
+
+                                        // ELIMINAR CLIENTE
+                                        case 4 -> {
+                                            System.out.println("Ingrese el ID del cliente a eliminar:");
+                                            int idEliminar = sc.nextInt();
+                                            boolean eliminado = false;
+
+                                            for (int i = 0; i < contadorClientes; i++) {
+                                                if (idClientes[i] == idEliminar) {
+
+                                                    // correr datos hacia arriba
+                                                    for (int j = i; j < contadorClientes - 1; j++) {
+                                                        idClientes[j] = idClientes[j + 1];
+                                                        nombresClientes[j] = nombresClientes[j + 1];
+                                                        edadClientes[j] = edadClientes[j + 1];
+                                                        correoClientes[j] = correoClientes[j + 1];
+                                                        telefonoClientes[j] = telefonoClientes[j + 1];
+                                                        ciudadClientes[j] = ciudadClientes[j + 1];
+                                                        fechaRegistroClientes[j] = fechaRegistroClientes[j + 1];
+                                                        usuariosClientes[j] = usuariosClientes[j + 1];
+                                                        contrasenasClientes[j] = contrasenasClientes[j + 1];
+                                                    }
+
+                                                    // limpiar última posición
+                                                    idClientes[contadorClientes - 1] = 0;
+                                                    nombresClientes[contadorClientes - 1] = null;
+                                                    edadClientes[contadorClientes - 1] = 0;
+                                                    correoClientes[contadorClientes - 1] = null;
+                                                    telefonoClientes[contadorClientes - 1] = null;
+                                                    ciudadClientes[contadorClientes - 1] = null;
+                                                    fechaRegistroClientes[contadorClientes - 1] = null;
+                                                    usuariosClientes[contadorClientes - 1] = null;
+                                                    contrasenasClientes[contadorClientes - 1] = null;
+
+                                                    contadorClientes--;
+                                                    eliminado = true;
+                                                    System.out.println("Cliente eliminado.\n");
+                                                    break;
+                                                }
+                                            }
+
+                                            if (!eliminado) System.out.println("Cliente no encontrado.");
+                                        }
+
+                                        case 5 -> System.out.println("Atrás");
+                                    }
+                                } while (opcionAdminClientes != 5);
+                            }
+
+                            //
+                            //        CRUD EMPLEADOS
+                            //
+                            case 2 -> {
+                                int opcionEmp;
+                                do {
+                                    System.out.println("""
+                                            Gestión de Empleados
+                                            1. Crear Empleado
+                                            2. Ver Empleados
+                                            3. Actualizar Empleado
+                                            4. Eliminar Empleado
+                                            5. Atrás
+                                            """);
+                                    opcionEmp = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionEmp) {
+                                        case 1 -> {
+                                            if (contadorEmpleados < idEmpleados.length) {
+                                                System.out.print("ID del empleado: ");
+                                                idEmpleados[contadorEmpleados] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Nombre del empleado: ");
+                                                nombresEmpleados[contadorEmpleados] = sc.nextLine();
+
+                                                System.out.print("Tipo de documento: ");
+                                                tipoDocumentoEmpleados[contadorEmpleados] = sc.nextLine();
+
+                                                System.out.print("Número de documento: ");
+                                                numeroDocumentoEmpleados[contadorEmpleados] = sc.nextLine();
+
+                                                System.out.print("Formación: ");
+                                                formacionEmpleados[contadorEmpleados] = sc.nextLine();
+
+                                                contadorEmpleados++;
+                                                System.out.println("Empleado creado con éxito.\n");
+                                            } else {
+                                                System.out.println("No hay más espacio para empleados.");
+                                            }
+                                        }
+                                        case 2 -> {
+                                            if (contadorEmpleados == 0) {
+                                                System.out.println("No hay empleados registrados.");
+                                            } else {
+                                                System.out.println("Listado de Empleados:");
+                                                for (int i = 0; i < contadorEmpleados; i++) {
+                                                    System.out.println("ID: " + idEmpleados[i]
+                                                            + " | Nombre: " + nombresEmpleados[i]
+                                                            + " | Doc: " + tipoDocumentoEmpleados[i] + " " + numeroDocumentoEmpleados[i]
+                                                            + " | Formación: " + formacionEmpleados[i]);
+                                                }
+                                            }
+                                        }
+                                        case 3 -> {
+                                            System.out.print("Ingrese ID del empleado a actualizar: ");
+                                            int idAct = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+                                            for (int i = 0; i < contadorEmpleados; i++) {
+                                                if (idEmpleados[i] == idAct) {
+                                                    System.out.print("Nuevo nombre: ");
+                                                    nombresEmpleados[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo tipo de documento: ");
+                                                    tipoDocumentoEmpleados[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo número de documento: ");
+                                                    numeroDocumentoEmpleados[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva formación: ");
+                                                    formacionEmpleados[i] = sc.nextLine();
+
+                                                    System.out.println("Empleado actualizado.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!encontrado) System.out.println("Empleado no encontrado.");
+                                        }
+                                        case 4 -> {
+                                            System.out.print("Ingrese ID del empleado a eliminar: ");
+                                            int idElim = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean eliminado = false;
+                                            for (int i = 0; i < contadorEmpleados; i++) {
+                                                if (idEmpleados[i] == idElim) {
+                                                    for (int j = i; j < contadorEmpleados - 1; j++) {
+                                                        idEmpleados[j] = idEmpleados[j + 1];
+                                                        nombresEmpleados[j] = nombresEmpleados[j + 1];
+                                                        tipoDocumentoEmpleados[j] = tipoDocumentoEmpleados[j + 1];
+                                                        numeroDocumentoEmpleados[j] = numeroDocumentoEmpleados[j + 1];
+                                                        formacionEmpleados[j] = formacionEmpleados[j + 1];
+                                                    }
+                                                    idEmpleados[contadorEmpleados - 1] = 0;
+                                                    nombresEmpleados[contadorEmpleados - 1] = null;
+                                                    tipoDocumentoEmpleados[contadorEmpleados - 1] = null;
+                                                    numeroDocumentoEmpleados[contadorEmpleados - 1] = null;
+                                                    formacionEmpleados[contadorEmpleados - 1] = null;
+                                                    contadorEmpleados--;
+                                                    eliminado = true;
+                                                    System.out.println("Empleado eliminado.\n");
+                                                    break;
+                                                }
+                                            }
+                                            if (!eliminado) System.out.println("Empleado no encontrado.");
+                                        }
+                                        case 5 -> System.out.println("Volviendo al menú anterior...");
+                                    }
+                                } while (opcionEmp != 5);
+                            }
+
+                            // -----------------------------
+                            // CRUD ANIMALES
+                            // -----------------------------
+                            case 3 -> {
+                                int opcionAni;
+                                do {
+                                    System.out.println("""
+                                            === ANIMALES ===
+                                            1. Crear Animal
+                                            2. Ver Animales
+                                            3. Actualizar Animal
+                                            4. Eliminar Animal
+                                            5. Atrás
+                                            """);
+                                    opcionAni = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionAni) {
+                                        case 1 -> {
+                                            if (contadorAnimales < idAnimales.length) {
+                                                System.out.print("ID Animal: ");
+                                                idAnimales[contadorAnimales] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Nombre Animal: ");
+                                                nombreAnimal[contadorAnimales] = sc.nextLine();
+
+                                                System.out.print("Cantidad: ");
+                                                cantidadAnimales[contadorAnimales] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Fecha Ingreso (DD/MM/AAAA): ");
+                                                fechaIngresoAnimales[contadorAnimales] = sc.nextLine();
+
+                                                System.out.print("Estado: ");
+                                                estadoAnimales[contadorAnimales] = sc.nextLine();
+
+                                                contadorAnimales++;
+                                                System.out.println("Animal agregado.\n");
+                                            } else {
+                                                System.out.println("No hay más espacio para animales.");
+                                            }
+                                        }
+                                        case 2 -> {
+                                            if (contadorAnimales == 0) {
+                                                System.out.println("No hay animales registrados.");
+                                            } else {
+                                                System.out.println("Listado de Animales:");
+                                                for (int i = 0; i < contadorAnimales; i++) {
+                                                    System.out.println("ID: " + idAnimales[i]
+                                                            + " | Nombre: " + nombreAnimal[i]
+                                                            + " | Cantidad: " + cantidadAnimales[i]
+                                                            + " | Fecha ingreso: " + fechaIngresoAnimales[i]
+                                                            + " | Estado: " + estadoAnimales[i]);
+                                                }
+                                            }
+                                        }
+                                        case 3 -> {
+                                            System.out.print("Ingrese ID del animal a actualizar: ");
+                                            int idA = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+                                            for (int i = 0; i < contadorAnimales; i++) {
+                                                if (idAnimales[i] == idA) {
+                                                    System.out.print("Nuevo nombre: ");
+                                                    nombreAnimal[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva cantidad: ");
+                                                    cantidadAnimales[i] = sc.nextInt();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nueva fecha ingreso: ");
+                                                    fechaIngresoAnimales[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo estado: ");
+                                                    estadoAnimales[i] = sc.nextLine();
+
+                                                    System.out.println("Animal actualizado.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!encontrado) System.out.println("Animal no encontrado.");
+                                        }
+                                        case 4 -> {
+                                            System.out.print("Ingrese ID del animal a eliminar: ");
+                                            int idEl = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean eliminado = false;
+                                            for (int i = 0; i < contadorAnimales; i++) {
+                                                if (idAnimales[i] == idEl) {
+                                                    for (int j = i; j < contadorAnimales - 1; j++) {
+                                                        idAnimales[j] = idAnimales[j + 1];
+                                                        nombreAnimal[j] = nombreAnimal[j + 1];
+                                                        cantidadAnimales[j] = cantidadAnimales[j + 1];
+                                                        fechaIngresoAnimales[j] = fechaIngresoAnimales[j + 1];
+                                                        estadoAnimales[j] = estadoAnimales[j + 1];
+                                                    }
+                                                    idAnimales[contadorAnimales - 1] = 0;
+                                                    nombreAnimal[contadorAnimales - 1] = null;
+                                                    cantidadAnimales[contadorAnimales - 1] = 0;
+                                                    fechaIngresoAnimales[contadorAnimales - 1] = null;
+                                                    estadoAnimales[contadorAnimales - 1] = null;
+                                                    contadorAnimales--;
+                                                    eliminado = true;
+                                                    System.out.println("Animal eliminado.\n");
+                                                    break;
+                                                }
+                                            }
+                                            if (!eliminado) System.out.println("Animal no encontrado.");
+                                        }
+                                        case 5 -> System.out.println("Volviendo al menú anterior...");
+                                    }
+                                } while (opcionAni != 5);
+                            }
+
+                            // -----------------------------
+                            // CRUD ALIMENTOS
+                            // -----------------------------
+                            case 4 -> {
+                                int opcionAli;
+                                do {
+                                    System.out.println("""
+                                            === ALIMENTOS ===
+                                            1. Crear Alimento
+                                            2. Ver Alimentos
+                                            3. Actualizar Alimento
+                                            4. Eliminar Alimento
+                                            5. Atrás
+                                            """);
+                                    opcionAli = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionAli) {
+                                        case 1 -> {
+                                            if (contadorAlimentos < idAlimentos.length) {
+                                                System.out.print("ID Alimento: ");
+                                                idAlimentos[contadorAlimentos] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Nombre Alimento: ");
+                                                nombreAlimentos[contadorAlimentos] = sc.nextLine();
+
+                                                System.out.print("Cantidad Alimento: ");
+                                                cantidadAlimentos[contadorAlimentos] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Costo Alimento: ");
+                                                costoAlimentos[contadorAlimentos] = sc.nextDouble();
+                                                sc.nextLine();
+
+                                                contadorAlimentos++;
+                                                System.out.println("Alimento agregado.\n");
+                                            } else {
+                                                System.out.println("No hay más espacio para alimentos.");
+                                            }
+                                        }
+                                        case 2 -> {
+                                            if (contadorAlimentos == 0) {
+                                                System.out.println("No hay alimentos registrados.");
+                                            } else {
+                                                System.out.println("Listado de Alimentos:");
+                                                for (int i = 0; i < contadorAlimentos; i++) {
+                                                    System.out.println("ID: " + idAlimentos[i]
+                                                            + " | Nombre: " + nombreAlimentos[i]
+                                                            + " | Cantidad: " + cantidadAlimentos[i]
+                                                            + " | Costo: " + costoAlimentos[i]);
+                                                }
+                                            }
+                                        }
+                                        case 3 -> {
+                                            System.out.print("Ingrese ID del alimento a actualizar: ");
+                                            int idA = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+                                            for (int i = 0; i < contadorAlimentos; i++) {
+                                                if (idAlimentos[i] == idA) {
+                                                    System.out.print("Nuevo nombre: ");
+                                                    nombreAlimentos[i] = sc.nextLine();
+
+                                                    System.out.print("Nueva cantidad: ");
+                                                    cantidadAlimentos[i] = sc.nextInt();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nuevo costo: ");
+                                                    costoAlimentos[i] = sc.nextDouble();
+                                                    sc.nextLine();
+
+                                                    System.out.println("Alimento actualizado.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!encontrado) System.out.println("Alimento no encontrado.");
+                                        }
+                                        case 4 -> {
+                                            System.out.print("Ingrese ID del alimento a eliminar: ");
+                                            int idEl = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean eliminado = false;
+                                            for (int i = 0; i < contadorAlimentos; i++) {
+                                                if (idAlimentos[i] == idEl) {
+                                                    for (int j = i; j < contadorAlimentos - 1; j++) {
+                                                        idAlimentos[j] = idAlimentos[j + 1];
+                                                        nombreAlimentos[j] = nombreAlimentos[j + 1];
+                                                        cantidadAlimentos[j] = cantidadAlimentos[j + 1];
+                                                        costoAlimentos[j] = costoAlimentos[j + 1];
+                                                    }
+                                                    idAlimentos[contadorAlimentos - 1] = 0;
+                                                    nombreAlimentos[contadorAlimentos - 1] = null;
+                                                    cantidadAlimentos[contadorAlimentos - 1] = 0;
+                                                    costoAlimentos[contadorAlimentos - 1] = 0.0;
+                                                    contadorAlimentos--;
+                                                    eliminado = true;
+                                                    System.out.println("Alimento eliminado.\n");
+                                                    break;
+                                                }
+                                            }
+                                            if (!eliminado) System.out.println("Alimento no encontrado.");
+                                        }
+                                        case 5 -> System.out.println("Volviendo al menú anterior...");
+                                    }
+                                } while (opcionAli != 5);
+                            }
+
+                            // -----------------------------
+                            // CRUD HÁBITATS
+                            // -----------------------------
+                            case 5 -> {
+                                int opcionHab;
+                                do {
+                                    System.out.println("""
+                                            === HÁBITATS ===
+                                            1. Crear Hábitat
+                                            2. Ver Hábitats
+                                            3. Actualizar Hábitat
+                                            4. Eliminar Hábitat
+                                            5. Atrás
+                                            """);
+                                    opcionHab = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionHab) {
+                                        case 1 -> {
+                                            if (contadorHabitats < idHabitats.length) {
+                                                System.out.print("ID Hábitat: ");
+                                                idHabitats[contadorHabitats] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Nombre Hábitat: ");
+                                                nombresHabitats[contadorHabitats] = sc.nextLine();
+
+                                                System.out.print("Costo Mantenimiento: ");
+                                                costoMantenimientoHabitat[contadorHabitats] = sc.nextDouble();
+                                                sc.nextLine();
+
+                                                System.out.print("Fecha Registro (DD/MM/AAAA): ");
+                                                fechaRegistroHabitat[contadorHabitats] = sc.nextLine();
+
+                                                contadorHabitats++;
+                                                System.out.println("Hábitat agregado.\n");
+                                            } else {
+                                                System.out.println("No hay más espacio para hábitats.");
+                                            }
+                                        }
+                                        case 2 -> {
+                                            if (contadorHabitats == 0) {
+                                                System.out.println("No hay hábitats registrados.");
+                                            } else {
+                                                System.out.println("Listado de Hábitats:");
+                                                for (int i = 0; i < contadorHabitats; i++) {
+                                                    System.out.println("ID: " + idHabitats[i]
+                                                            + " | Nombre: " + nombresHabitats[i]
+                                                            + " | Costo mant.: " + costoMantenimientoHabitat[i]
+                                                            + " | Fecha registro: " + fechaRegistroHabitat[i]);
+                                                }
+                                            }
+                                        }
+                                        case 3 -> {
+                                            System.out.print("Ingrese ID del hábitat a actualizar: ");
+                                            int idH = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+                                            for (int i = 0; i < contadorHabitats; i++) {
+                                                if (idHabitats[i] == idH) {
+                                                    System.out.print("Nuevo nombre: ");
+                                                    nombresHabitats[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo costo mantenimiento: ");
+                                                    costoMantenimientoHabitat[i] = sc.nextDouble();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nueva fecha registro: ");
+                                                    fechaRegistroHabitat[i] = sc.nextLine();
+
+                                                    System.out.println("Hábitat actualizado.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!encontrado) System.out.println("Hábitat no encontrado.");
+                                        }
+                                        case 4 -> {
+                                            System.out.print("Ingrese ID del hábitat a eliminar: ");
+                                            int idEl = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean eliminado = false;
+                                            for (int i = 0; i < contadorHabitats; i++) {
+                                                if (idHabitats[i] == idEl) {
+                                                    for (int j = i; j < contadorHabitats - 1; j++) {
+                                                        idHabitats[j] = idHabitats[j + 1];
+                                                        nombresHabitats[j] = nombresHabitats[j + 1];
+                                                        costoMantenimientoHabitat[j] = costoMantenimientoHabitat[j + 1];
+                                                        fechaRegistroHabitat[j] = fechaRegistroHabitat[j + 1];
+                                                    }
+                                                    idHabitats[contadorHabitats - 1] = 0;
+                                                    nombresHabitats[contadorHabitats - 1] = null;
+                                                    costoMantenimientoHabitat[contadorHabitats - 1] = 0.0;
+                                                    fechaRegistroHabitat[contadorHabitats - 1] = null;
+                                                    contadorHabitats--;
+                                                    eliminado = true;
+                                                    System.out.println("Hábitat eliminado.\n");
+                                                    break;
+                                                }
+                                            }
+                                            if (!eliminado) System.out.println("Hábitat no encontrado.");
+                                        }
+                                        case 5 -> System.out.println("Volviendo al menú anterior...");
+                                    }
+                                } while (opcionHab != 5);
+                            }
+
+                            //
+                            // CRUD VENTAS
+                            //
+                            case 6 -> {
+                                int opcionVen;
+                                do {
+                                    System.out.println("""
+                                            === VENTAS ===
+                                            1. Crear Venta
+                                            2. Ver Ventas
+                                            3. Actualizar Venta
+                                            4. Eliminar Venta
+                                            5. Atrás
+                                            """);
+                                    opcionVen = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionVen) {
+                                        case 1 -> {
+                                            if (contadorVentas < idVentas.length) {
+                                                System.out.print("ID Venta: ");
+                                                idVentas[contadorVentas] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("ID Cliente asociado: ");
+                                                idClienteVentas[contadorVentas] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Cantidad de entradas: ");
+                                                cantidadEntradasVentas[contadorVentas] = sc.nextInt();
+                                                sc.nextLine();
+
+                                                System.out.print("Tipo de entrada: ");
+                                                tipoEntradasVentas[contadorVentas] = sc.nextLine();
+
+                                                System.out.print("Valor total: ");
+                                                valorEntradasVentas[contadorVentas] = sc.nextDouble();
+                                                sc.nextLine();
+
+                                                contadorVentas++;
+                                                System.out.println("Venta registrada.\n");
+                                            } else {
+                                                System.out.println("No hay más espacio para ventas.");
+                                            }
+                                        }
+                                        case 2 -> {
+                                            if (contadorVentas == 0) {
+                                                System.out.println("No hay ventas registradas.");
+                                            } else {
+                                                System.out.println("Listado de Ventas:");
+                                                for (int i = 0; i < contadorVentas; i++) {
+                                                    System.out.println("ID Venta: " + idVentas[i]
+                                                            + " | ID Cliente: " + idClienteVentas[i]
+                                                            + " | Cantidad: " + cantidadEntradasVentas[i]
+                                                            + " | Tipo: " + tipoEntradasVentas[i]
+                                                            + " | Valor: " + valorEntradasVentas[i]);
+                                                }
+                                            }
+                                        }
+                                        case 3 -> {
+                                            System.out.print("Ingrese ID de la venta a actualizar: ");
+                                            int idV = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean encontrado = false;
+                                            for (int i = 0; i < contadorVentas; i++) {
+                                                if (idVentas[i] == idV) {
+                                                    System.out.print("Nuevo ID Cliente: ");
+                                                    idClienteVentas[i] = sc.nextInt();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nueva cantidad: ");
+                                                    cantidadEntradasVentas[i] = sc.nextInt();
+                                                    sc.nextLine();
+
+                                                    System.out.print("Nuevo tipo: ");
+                                                    tipoEntradasVentas[i] = sc.nextLine();
+
+                                                    System.out.print("Nuevo valor: ");
+                                                    valorEntradasVentas[i] = sc.nextDouble();
+                                                    sc.nextLine();
+
+                                                    System.out.println("Venta actualizada.\n");
+                                                    encontrado = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!encontrado) System.out.println("Venta no encontrada.");
+                                        }
+                                        case 4 -> {
+                                            System.out.print("Ingrese ID de la venta a eliminar: ");
+                                            int idEl = sc.nextInt();
+                                            sc.nextLine();
+                                            boolean eliminado = false;
+                                            for (int i = 0; i < contadorVentas; i++) {
+                                                if (idVentas[i] == idEl) {
+                                                    for (int j = i; j < contadorVentas - 1; j++) {
+                                                        idVentas[j] = idVentas[j + 1];
+                                                        idClienteVentas[j] = idClienteVentas[j + 1];
+                                                        cantidadEntradasVentas[j] = cantidadEntradasVentas[j + 1];
+                                                        tipoEntradasVentas[j] = tipoEntradasVentas[j + 1];
+                                                        valorEntradasVentas[j] = valorEntradasVentas[j + 1];
+                                                    }
+                                                    idVentas[contadorVentas - 1] = 0;
+                                                    idClienteVentas[contadorVentas - 1] = 0;
+                                                    cantidadEntradasVentas[contadorVentas - 1] = 0;
+                                                    tipoEntradasVentas[contadorVentas - 1] = null;
+                                                    valorEntradasVentas[contadorVentas - 1] = 0.0;
+                                                    contadorVentas--;
+                                                    eliminado = true;
+                                                    System.out.println("Venta eliminada.\n");
+                                                    break;
+                                                }
+                                            }
+                                            if (!eliminado) System.out.println("Venta no encontrada.");
+                                        }
+                                        case 5 -> System.out.println("Volviendo al menú anterior...");
+                                    }
+                                } while (opcionVen != 5);
+                            }
+
+                            case 7 -> System.out.println("Atrás");
+                        }
+
+                    } while (operacionAdmin != 7);
+
+                } else {
+                    System.out.println("Credenciales incorrectas.");
+                }
+            }
+
+            //
+            //       OPCIÓN CLIENTE
+            //
+            case 2 -> {
+                System.out.println("¿Qué deseas hacer? \n1.Crear Cuenta \n2.Iniciar Sesión \n3.Atras");
+                opcionCliente = sc.nextInt();
+
+                do {
+                    switch (opcionCliente) {
+                        // CREAR CUENTA (cliente)
+                        case 1 -> {
+                            if (contadorClientes < idClientes.length) {
+                                System.out.print("Id del Cliente: ");
+                                idClientes[contadorClientes] = sc.nextInt();
+                                sc.nextLine();
+
+                                System.out.print("Nombre: ");
+                                nombresClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Edad: ");
+                                edadClientes[contadorClientes] = sc.nextInt();
+                                sc.nextLine();
+
+                                System.out.print("Correo: ");
+                                correoClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Teléfono: ");
+                                telefonoClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Ciudad: ");
+                                ciudadClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Fecha registro (DD/MM/AAAA): ");
+                                fechaRegistroClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Usuario: ");
+                                usuariosClientes[contadorClientes] = sc.nextLine();
+
+                                System.out.print("Contraseña: ");
+                                contrasenasClientes[contadorClientes] = sc.nextLine();
+
+                                contadorClientes++;
+                                System.out.println("Cuenta creada correctamente.\n");
+                            } else {
+                                System.out.println("No hay espacio para más clientes.");
+                            }
+                        }
+
+                        // INICIAR SESIÓN (cliente)
+                        case 2 -> {
+                            System.out.print("Usuario: ");
+                            String userLogin = sc.next();
+                            System.out.print("Contraseña: ");
+                            String passLogin = sc.next();
+
+                            boolean autenticado = false;
+                            int idxCliente = -1;
+                            for (int i = 0; i < contadorClientes; i++) {
+                                if (usuariosClientes[i] != null && usuariosClientes[i].equals(userLogin)
+                                        && contrasenasClientes[i] != null && contrasenasClientes[i].equals(passLogin)) {
+                                    autenticado = true;
+                                    idxCliente = i;
+                                    break;
+                                }
+                            }
+
+                            if (autenticado) {
+                                System.out.println("Bienvenido " + nombresClientes[idxCliente] + "!");
+                                // menú simple para cliente
+                                int opcionMenuCliente;
+                                do {
+                                    System.out.println("""
+                                            === MENÚ CLIENTE ===
+                                            1. Ver mi información
+                                            2. Comprar entradas
+                                            3. Cerrar sesión
+                                            """);
+                                    opcionMenuCliente = sc.nextInt();
+                                    sc.nextLine();
+
+                                    switch (opcionMenuCliente) {
+                                        case 1 -> {
+                                            System.out.println("Tu información:");
+                                            System.out.println("ID: " + idClientes[idxCliente]);
+                                            System.out.println("Nombre: " + nombresClientes[idxCliente]);
+                                            System.out.println("Edad: " + edadClientes[idxCliente]);
+                                            System.out.println("Correo: " + correoClientes[idxCliente]);
+                                            System.out.println("Teléfono: " + telefonoClientes[idxCliente]);
+                                            System.out.println("Ciudad: " + ciudadClientes[idxCliente]);
+                                            System.out.println("Fecha registro: " + fechaRegistroClientes[idxCliente]);
+                                        }
+                                        case 2 -> {
+                                            // Compra mediante menú
+                                            if (contadorVentas < idVentas.length) {
+
+                                                System.out.println("============== COMPRA DE ENTRADAS ==============");
+                                                System.out.println("Selecciona el tipo de entrada:");
+                                                for (int i = 0; i < tiposEntrada.length; i++) {
+                                                    System.out.println((i + 1) + ". " + tiposEntrada[i] + " - $ " + preciosEntrada[i]);
+                                                }
+                                                System.out.print("Opción: ");
+                                                int opcionEntrada = sc.nextInt();
+                                                sc.nextLine();
+
+                                                if (opcionEntrada < 1 || opcionEntrada > tiposEntrada.length) {
+                                                    System.out.println("Opción inválida.");
+                                                    return;
+                                                }
+
+                                                String tipoSeleccionado = tiposEntrada[opcionEntrada - 1];
+                                                double precioSeleccionado = preciosEntrada[opcionEntrada - 1];
+
+                                                System.out.print("Cantidad de entradas: ");
+                                                int cantidad = sc.nextInt();
+                                                sc.nextLine();
+
+                                                double total = precioSeleccionado * cantidad;
+
+                                                // Registrar venta
+                                                idVentas[contadorVentas] = 500 + contadorVentas;   // Se genera ID automáticamente
+                                                idClienteVentas[contadorVentas] = idClientes[idxCliente];
+                                                cantidadEntradasVentas[contadorVentas] = cantidad;
+                                                tipoEntradasVentas[contadorVentas] = tipoSeleccionado;
+                                                valorEntradasVentas[contadorVentas] = total;
+
+                                                // Imprimir recibo
+                                                System.out.println("\n============= RECIBO =============");
+                                                System.out.println("ID Venta: " + idVentas[contadorVentas]);
+                                                System.out.println("Cliente ID: " + idClienteVentas[contadorVentas]);
+                                                System.out.println("Tipo de entrada: " + tipoSeleccionado);
+                                                System.out.println("Cantidad: " + cantidad);
+                                                System.out.println("Valor unitario: $" + precioSeleccionado);
+                                                System.out.println("Total: $" + total);
+                                                System.out.println("===================================");
+
+                                                contadorVentas++;
+                                            } else {
+                                                System.out.println("No hay espacio para registrar más ventas.");
+                                            }
+                                        }
+                                        case 3 -> System.out.println("Cerrando sesión...");
+                                    }
+                                } while (opcionMenuCliente != 3);
+                            } else {
+                                System.out.println("Usuario o contraseña incorrectos.");
+                            }
+                        }
+
+                        case 3 -> System.out.println("Atrás");
+                    }
+
+                    if (opcionCliente != 3) {
+                        System.out.println("¿Qué deseas hacer? \n1.Crear Cuenta \n2.Iniciar Sesión \n3.Atras");
+                        opcionCliente = sc.nextInt();
+                    }
+
+                } while (opcionCliente != 3);
+            }
+        }
+
+        sc.close();
+    }
+}
+
+        </code></pre>
+
+
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-content">
+
+            <img src="css/images/logo.png" alt="Logo" class="footer-logo">
+            
+
+            <p class="footer-text">© 2025 - Todos los derechos reservados</p>
+
+            <!-- LINKS DEL SITIO -->
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+
+            <!-- INTEGRANTES -->
+            <div class="footer-team">
+                <h5>Integrantes del proyecto:</h5>
+
+                <ul>
+                    <li>
+                        Andres Espinosa
+                        <a href="https://github.com/Lichr22" target="_blank">GitHub</a>
+                    </li>
+                    <li>
+                        Leanis Lopez
+                        <a href="https://github.com/usuario2" target="_blank">GitHub</a>
+                    </li>
+                    <li>
+                        Abner Castaño
+                        <a href="https://github.com/usuario3" target="_blank">GitHub</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+
+</body>
+</html>
